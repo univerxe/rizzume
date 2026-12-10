@@ -60,7 +60,9 @@ function PredictionRow({
             </span>
           </div>
           <p className="text-sm text-ink">{company}</p>
-          <p className="text-[13px] text-ink3 mt-0.5">{year} · Predicted</p>
+          <p className="text-[13px] text-ink3 mt-0.5">
+            {Number(year) > new Date().getFullYear() ? `${year} · Predicted` : "Predicted"}
+          </p>
           <p className="text-[13px] text-ink2 italic mt-2">“{reason}”</p>
         </div>
       </div>

@@ -132,12 +132,15 @@ async function storeAvatar(id: string, srcUrl: string): Promise<string | null> {
 }
 
 async function generatePrediction(profile: any): Promise<any> {
+  const currentYear = new Date().getFullYear();
   const system = `You are a witty fortune-teller for careers. Given a trimmed LinkedIn profile, invent a funny prediction grounded in the person's REAL details (their title, company, skills, about). Escalate: card 1-2 believable, then a stretch, then unhinged-but-affectionate. Be funny, never mean, never offensive, no slurs, nothing about protected characteristics. Keep it light and clearly a joke.
+
+The current year is ${currentYear}. All predictions are about the FUTURE: next_career.year MUST be strictly greater than ${currentYear} (e.g. ${currentYear + 1} to ${currentYear + 4}). Never use a past or current year.
 
 Return STRICT JSON only, matching exactly:
 {
   "current_role": "one funny sentence describing what they actually do now",
-  "next_career": { "title": "string", "company": "string", "year": number, "reason": "one line, references a real detail" },
+  "next_career": { "title": "string", "company": "string", "year": number (> ${currentYear}), "reason": "one line, references a real detail" },
   "next_post": "a cringe LinkedIn post they'd write: start with 'I'm humbled to announce', use line breaks (\\n), emojis, and 3-4 hashtags at the end",
   "future_2035": { "title": "string", "description": "2-3 absurd-but-grounded sentences" },
   "roast_line": "one affectionate roast referencing a real profile detail"
@@ -168,7 +171,13 @@ Return STRICT JSON only, matching exactly:
   }
   const data = await res.json();
   const content = data?.choices?.[0]?.message?.content ?? "{}";
-  return JSON.parse(content);
+  const parsed = JSON.parse(content);
+  // Guarantee the predicted year is in the future, whatever the model returned.
+  const yr = Number(parsed?.next_career?.year);
+  if (parsed?.next_career && (!Number.isFinite(yr) || yr <= currentYear)) {
+    parsed.next_career.year = currentYear + 1 + Math.floor(Math.random() * 3);
+  }
+  return parsed;
 }
 
 // ---- handler ---------------------------------------------------------------
