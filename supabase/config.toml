@@ -1,0 +1,5 @@
+# Minimal Supabase config. `supabase init` / `supabase link` will manage the rest.
+project_id = "linkedin-future"
+
+[functions.predict]
+verify_jwt = true
