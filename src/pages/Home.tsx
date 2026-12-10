@@ -43,30 +43,33 @@ export default function Home() {
       <div className="pointer-events-none absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[#2a3a6b] opacity-30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 w-[36rem] h-[36rem] rounded-full bg-[#5b2a6b] opacity-25 blur-3xl" />
 
-      <nav className="relative max-w-6xl mx-auto px-6 h-16 flex items-center gap-2 font-display font-bold">
-        <span className="bg-[#0a66c2] text-white rounded w-7 h-7 grid place-items-center text-base font-extrabold lowercase">in</span>
-        <span className="text-ink">Future</span>
+      <nav className="relative max-w-6xl mx-auto px-6 h-20 flex items-center gap-2.5 font-hero font-bold">
+        <span className="bg-[#0a66c2] text-white rounded-lg w-9 h-9 grid place-items-center text-lg font-extrabold lowercase">in</span>
+        <span className="text-ink text-xl">Future</span>
       </nav>
 
       <main className="relative max-w-6xl mx-auto px-6 pt-10 pb-24 grid lg:grid-cols-2 gap-14 items-center">
         {/* Left — the pitch */}
         <div>
-          <span className="inline-block text-[12px] font-bold tracking-widest text-[#39e0ff] bg-[#39e0ff]/10 rounded-full px-3 py-1">
+          <span className="inline-block text-sm font-bold tracking-[0.2em] text-[#39e0ff] bg-[#39e0ff]/10 rounded-full px-4 py-1.5">
             🔮 CAREER ORACLE
           </span>
-          <h1 className="font-display text-5xl sm:text-6xl font-extrabold leading-[1.02] mt-5 text-ink">
+          <h1 className="font-hero text-6xl sm:text-7xl lg:text-8xl font-extrabold mt-6 text-ink">
             See your
             <br />
             <span className="bg-gradient-to-r from-[#7c6bff] via-[#5b8cff] to-[#39e0ff] bg-clip-text text-transparent">
               LinkedIn future
             </span>
           </h1>
-          <p className="text-lg text-ink2 mt-5 max-w-md">
+          <p className="text-xl sm:text-2xl text-ink2 mt-7 max-w-xl leading-relaxed">
             Paste a LinkedIn profile. We'll scrape it, consult the crystal ball, and reveal
-            the absurd job you're destined for. <span className="text-ink">Your next role is</span> <b className="text-[#39e0ff]">??</b>
+            the absurd job you're destined for.
+            <br />
+            <span className="text-ink font-semibold">Your next role is</span>{" "}
+            <b className="font-hero text-[#39e0ff] text-2xl sm:text-3xl align-middle">??</b>
           </p>
 
-          <form onSubmit={onSubmit} className="mt-8 max-w-md">
+          <form onSubmit={onSubmit} className="mt-9 max-w-xl">
             <div className="flex flex-col sm:flex-row gap-3">
               <input
                 type="url"
@@ -74,18 +77,18 @@ export default function Home() {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="linkedin.com/in/your-name"
-                className="flex-1 rounded-full bg-surface border border-line focus:border-liblue outline-none px-5 py-3.5 text-ink placeholder:text-ink3"
+                className="flex-1 rounded-full bg-surface border border-line focus:border-liblue outline-none px-6 py-4 text-lg text-ink placeholder:text-ink3"
               />
               <button
                 type="submit"
-                className="rounded-full bg-[#0a66c2] hover:bg-[#1877d1] active:scale-[0.98] transition px-6 py-3.5 font-bold text-white whitespace-nowrap"
+                className="rounded-full bg-[#0a66c2] hover:bg-[#1877d1] active:scale-[0.98] transition px-7 py-4 text-lg font-bold text-white whitespace-nowrap"
               >
                 Predict my future →
               </button>
             </div>
-            {phase === "error" && <p className="mt-3 text-sm text-[#ff6ad5]">{errorMsg}</p>}
+            {phase === "error" && <p className="mt-3 text-base text-[#ff6ad5]">{errorMsg}</p>}
           </form>
-          <p className="text-xs text-ink3 mt-5">For fun only. Predictions are 100% made up. 🙏</p>
+          <p className="text-sm text-ink3 mt-6">For fun only. Predictions are 100% made up. 🙏</p>
         </div>
 
         {/* Right — the reference image, framed and teased */}
