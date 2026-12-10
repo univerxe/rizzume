@@ -101,26 +101,26 @@ export default function Home() {
           </form>
         </div>
 
-        {/* Right — the reference image, framed and teased */}
-        <div className="relative">
+        {/* Right — the reference image, framed and teased (oversized, bleeds right) */}
+        <div className="relative lg:scale-[1.28] lg:translate-x-12 lg:origin-left">
           <div className="hover3d rounded-2xl border border-line bg-surface shadow-2xl shadow-black/50 overflow-hidden">
-            <div className="h-8 bg-surface2 flex items-center gap-1.5 px-4 border-b border-line">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-              <span className="ml-3 text-[11px] text-ink3">linkedin.com/in/you</span>
+            <div className="h-11 bg-surface2 flex items-center gap-2 px-5 border-b border-line">
+              <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+              <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+              <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
+              <span className="ml-3 text-sm text-ink3">linkedin.com/in/you</span>
             </div>
             <img src="/linkedin-experience.png" alt="LinkedIn experience preview" className="w-full block" />
           </div>
           {/* the "?? next role" teaser sticker */}
-          <div className="mystery-glow absolute -top-5 -right-3 sm:right-6 rotate-3 rounded-xl bg-[#171b2b] px-4 py-3 shadow-xl">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-lg grid place-items-center text-xl font-black text-white bg-gradient-to-br from-[#7c6bff] to-[#39e0ff] q-float">
+          <div className="mystery-glow absolute -top-6 -left-6 sm:-left-10 rotate-3 rounded-2xl bg-[#171b2b] px-5 py-4 shadow-2xl">
+            <div className="flex items-center gap-4">
+              <span className="w-14 h-14 rounded-xl grid place-items-center text-3xl font-black text-white bg-gradient-to-br from-[#7c6bff] to-[#39e0ff] q-float">
                 ??
               </span>
               <div className="leading-tight">
-                <p className="font-bold text-ink text-sm">Your next role</p>
-                <p className="text-[12px] text-[#39e0ff]">✦ unlocking…</p>
+                <p className="font-bold text-ink text-lg">Your next role</p>
+                <p className="text-sm text-[#39e0ff]">✦ unlocking…</p>
               </div>
             </div>
           </div>
