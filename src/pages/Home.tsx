@@ -72,8 +72,9 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-xl sm:text-2xl text-ink2 mt-7 max-w-xl leading-relaxed">
-            Paste a LinkedIn profile. We'll scrape it, consult the crystal ball, and reveal
-            the absurd job you're destined for.
+            Paste a LinkedIn profile. Our 7-billion-parameter Hustle-Transformer™ runs
+            gradient descent on your buzzwords, back-propagates them through a crystal ball,
+            and over-engineers the absurd job you're destined for.
             <br />
             <span className="text-ink font-semibold">Your next role is</span>{" "}
             <b className="font-hero text-[#39e0ff] text-2xl sm:text-3xl align-middle">??</b>
