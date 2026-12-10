@@ -2,6 +2,7 @@ import { useState } from "react";
 import { predict } from "../lib/supabase";
 import Loading from "../components/Loading";
 import ResultCards from "../components/ResultCards";
+import CrystalMascot from "../components/CrystalMascot";
 import type { PredictResult } from "../lib/types";
 
 type Phase = "landing" | "loading" | "result" | "error";
@@ -43,14 +44,11 @@ export default function Home() {
       <div className="pointer-events-none absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[#2a3a6b] opacity-30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 w-[36rem] h-[36rem] rounded-full bg-[#5b2a6b] opacity-25 blur-3xl" />
 
-      {/* giant floating crystal ball */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute bottom-[-10rem] left-1/2 -translate-x-1/2 lg:left-[62%]">
-          <div className="crystal-aura absolute inset-0 m-auto w-[30rem] h-[30rem] rounded-full bg-[radial-gradient(circle,rgba(124,107,255,0.45),transparent_65%)]" />
-          <div className="crystal-bg relative text-[26rem] sm:text-[32rem] leading-none select-none opacity-[0.16]">
-            🔮
-          </div>
-        </div>
+      {/* giant cute oracle mascot hugging the crystal ball */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden h-[75vh]">
+        <CrystalMascot className="absolute bottom-[-12rem] left-1/2 -translate-x-1/2 lg:left-[53%] w-[36rem] sm:w-[44rem] opacity-95" />
+        {/* readability scrim on the left where the copy sits */}
+        <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/70 to-transparent lg:w-1/2" />
       </div>
 
       <nav className="relative max-w-6xl mx-auto px-6 h-20 flex items-center gap-2.5 font-hero font-bold">

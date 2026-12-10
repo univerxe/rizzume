@@ -109,7 +109,26 @@ body {
   0%, 100% { opacity: 0.3; transform: scale(1); }
   50% { opacity: 0.6; transform: scale(1.15); }
 }
-.crystal-aura { animation: auraPulse 6s ease-in-out infinite; }
+.crystal-aura { animation: auraPulse 6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+/* mascot */
+@keyframes mascotBob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+.mascot-bob { animation: mascotBob 4.5s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+.mascot-sparkle { animation: twinkle 3s ease-in-out infinite; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.mascot-twinkle { animation: twinkle 2.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 
 /* chaotic loading bits */
 @keyframes shake {
