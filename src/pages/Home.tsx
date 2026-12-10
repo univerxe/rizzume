@@ -88,7 +88,6 @@ export default function Home() {
             </div>
             {phase === "error" && <p className="mt-3 text-base text-[#ff6ad5]">{errorMsg}</p>}
           </form>
-          <p className="text-sm text-ink3 mt-6">For fun only. Predictions are 100% made up. 🙏</p>
         </div>
 
         {/* Right — the reference image, framed and teased */}
