@@ -112,8 +112,8 @@ export default function Home() {
             </div>
             <img src="/linkedin-experience.png" alt="LinkedIn experience preview" className="w-full block" />
           </div>
-          {/* the "?? next role" teaser sticker */}
-          <div className="mystery-glow absolute -top-6 -left-6 sm:-left-10 rotate-3 rounded-2xl bg-[#171b2b] px-5 py-4 shadow-2xl">
+          {/* the "?? next role" teaser sticker (sits just below the frame, juts left) */}
+          <div className="mystery-glow relative -top-1 -left-6 sm:-left-10 rotate-3 rounded-2xl bg-[#171b2b] px-5 py-4 shadow-2xl">
             <div className="flex items-center gap-4">
               <span className="w-14 h-14 rounded-xl grid place-items-center text-3xl font-black text-white bg-gradient-to-br from-[#7c6bff] to-[#39e0ff] q-float">
                 ??
