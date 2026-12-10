@@ -96,6 +96,21 @@ body {
 }
 .hover3d { animation: hover3d 6s ease-in-out infinite; }
 
+/* giant background crystal ball */
+@keyframes crystalFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-36px) rotate(4deg); }
+}
+.crystal-bg {
+  animation: crystalFloat 10s ease-in-out infinite;
+  filter: drop-shadow(0 0 70px rgba(124, 107, 255, 0.55));
+}
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.15); }
+}
+.crystal-aura { animation: auraPulse 6s ease-in-out infinite; }
+
 /* chaotic loading bits */
 @keyframes shake {
   0%, 100% { transform: translate(0,0) rotate(0); }

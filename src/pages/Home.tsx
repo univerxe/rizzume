@@ -43,6 +43,16 @@ export default function Home() {
       <div className="pointer-events-none absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[#2a3a6b] opacity-30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 w-[36rem] h-[36rem] rounded-full bg-[#5b2a6b] opacity-25 blur-3xl" />
 
+      {/* giant floating crystal ball */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute bottom-[-10rem] left-1/2 -translate-x-1/2 lg:left-[62%]">
+          <div className="crystal-aura absolute inset-0 m-auto w-[30rem] h-[30rem] rounded-full bg-[radial-gradient(circle,rgba(124,107,255,0.45),transparent_65%)]" />
+          <div className="crystal-bg relative text-[26rem] sm:text-[32rem] leading-none select-none opacity-[0.16]">
+            🔮
+          </div>
+        </div>
+      </div>
+
       <nav className="relative max-w-6xl mx-auto px-6 h-20 flex items-center gap-2.5 font-hero font-bold">
         <span className="bg-[#0a66c2] text-white rounded-lg w-9 h-9 grid place-items-center text-lg font-extrabold lowercase">in</span>
         <span className="text-ink text-xl">Future</span>
