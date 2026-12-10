@@ -171,7 +171,10 @@ export default function ResultCards({
         {/* Next post — as a LinkedIn activity card */}
         <Reveal index={2}>
           <Section>
-            <h2 className="font-display text-lg font-bold text-ink px-5 pt-4">Activity · coming soon</h2>
+            <div className="px-5 pt-4">
+              <h2 className="font-display text-lg font-bold text-ink">Your next AI-slop post 🤖</h2>
+              <p className="text-[13px] text-ink3">what you'll inflict on your network next</p>
+            </div>
             <div className="px-5 pt-3 flex items-center gap-3">
               {avatar ? (
                 <img src={avatar} alt="" className="w-11 h-11 rounded-full object-cover" />
