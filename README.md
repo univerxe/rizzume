@@ -5,7 +5,16 @@ career, a cringe LinkedIn post you'll write, and your "2035 self". Chaotic loadi
 shareable links.
 
 **Stack:** Vite + React + TS + Tailwind + framer-motion + canvas-confetti · Supabase (Edge
-Functions, Postgres, Storage) · Groq LLM · Apify scraper · Vercel.
+Functions, Postgres, Storage) · Groq LLM (`openai/gpt-oss-120b`) · Apify
+(`harvestapi/linkedin-profile-scraper`) · Vercel.
+
+## Live project (already provisioned)
+
+- **Supabase project:** `rizzume` (ref `zoysgnojpcwzseapwjdw`, region ap-northeast-1)
+- **Done:** `predictions` table + RLS, public `avatars` bucket, `predict` function deployed
+  (`verify_jwt=false`), secrets `LLM_API_KEY` + `APIFY_ACTOR_ID` set, frontend `.env` filled in.
+- **Still TODO for real scraping:** set `APIFY_TOKEN` (until then every prediction uses the
+  built-in mock profile — real Groq output, sample profile).
 
 ---
 
@@ -95,5 +104,17 @@ vercel --prod
 
 ## Swapping the scraper
 
-Different Apify actors expect different input. If yours doesn't accept `{ profileUrls: [...] }`,
-edit the `body` in `supabase/functions/predict/index.ts` (`scrape()`), then redeploy.
+Default actor is `harvestapi~linkedin-profile-scraper`, called with
+`{ profileScraperMode, queries: [url] }`. For a different actor, edit `scrape()` in
+`supabase/functions/predict/index.ts` (body shape) and set the `APIFY_ACTOR_ID` secret, then redeploy.
+
+## Setting the remaining Apify token
+
+Get a token at https://console.apify.com/settings/integrations, then either set it in the
+Dashboard (Project Settings → Edge Functions → Secrets) or via the Management API:
+```bash
+curl -X POST "https://api.supabase.com/v1/projects/zoysgnojpcwzseapwjdw/secrets" \
+  -H "Authorization: Bearer YOUR_SUPABASE_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '[{"name":"APIFY_TOKEN","value":"apify_api_..."}]'
+```

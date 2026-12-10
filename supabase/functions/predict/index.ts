@@ -19,10 +19,10 @@ function json(body: unknown, status = 200) {
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const APIFY_TOKEN = Deno.env.get("APIFY_TOKEN") ?? "";
-// Swap this for your actor. Format: "<username>~<actor-name>" e.g. "dev_fusion~linkedin-profile-scraper"
-const APIFY_ACTOR_ID = Deno.env.get("APIFY_ACTOR_ID") ?? "dev_fusion~linkedin-profile-scraper";
+// Actor format: "<username>~<actor-name>". Default = harvestapi/linkedin-profile-scraper.
+const APIFY_ACTOR_ID = Deno.env.get("APIFY_ACTOR_ID") ?? "harvestapi~linkedin-profile-scraper";
 const LLM_API_KEY = Deno.env.get("LLM_API_KEY") ?? "";
-const GROQ_MODEL = "llama-3.3-70b-versatile";
+const GROQ_MODEL = "openai/gpt-oss-120b";
 
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
@@ -70,19 +70,19 @@ function trimProfile(raw: any) {
     firstName: raw?.firstName,
     lastName: raw?.lastName,
     headline: raw?.headline,
-    avatar: raw?.profilePicture?.url ?? raw?.profilePic ?? "",
-    city: raw?.location?.parsed?.city ?? raw?.addressWithCountry ?? raw?.location,
+    avatar: raw?.profilePicture?.url ?? raw?.photo ?? raw?.profilePic ?? "",
+    city: raw?.location?.parsed?.city ?? raw?.location?.linkedinText ?? raw?.addressWithCountry ?? raw?.location,
     currentPosition: Array.isArray(raw?.currentPosition)
       ? raw.currentPosition[0]
       : raw?.currentPosition ?? null,
     experience: exp.slice(0, 5).map((e: any) => ({
-      title: e?.title,
-      companyName: e?.companyName ?? e?.subtitle,
-      dates: e?.caption ?? e?.dates,
+      title: e?.title ?? e?.position,
+      companyName: e?.companyName ?? e?.company ?? e?.subtitle,
+      dates: e?.caption ?? e?.dates ?? e?.duration,
       description: e?.description,
     })),
     about: raw?.about,
-    topSkills: raw?.topSkills ?? [],
+    topSkills: raw?.topSkills ?? raw?.skills ?? [],
     honorsAndAwards: raw?.honorsAndAwards ?? [],
     certifications: raw?.certifications ?? [],
     languages: raw?.languages ?? [],
@@ -98,8 +98,11 @@ async function scrape(profileUrl: string): Promise<any | null> {
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      // Body shape depends on the actor. Most LinkedIn scrapers accept profileUrls.
-      body: JSON.stringify({ profileUrls: [profileUrl] }),
+      // Input shape for harvestapi~linkedin-profile-scraper.
+      body: JSON.stringify({
+        profileScraperMode: "Profile details no email ($4 per 1k)",
+        queries: [profileUrl],
+      }),
     });
     if (!res.ok) return null;
     const items = await res.json();
