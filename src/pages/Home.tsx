@@ -35,49 +35,84 @@ export default function Home() {
   }
 
   if (phase === "loading") return <Loading />;
-  if (phase === "result" && result)
-    return <ResultCards result={result} onTryAnother={reset} />;
+  if (phase === "result" && result) return <ResultCards result={result} onTryAnother={reset} />;
 
   return (
-    <div className="bg-aurora min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <div className="text-6xl mb-4">🔮</div>
-      <h1 className="text-5xl sm:text-7xl font-bold leading-[1.05] max-w-3xl">
-        See your{" "}
-        <span className="bg-gradient-to-r from-violet-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
-          LinkedIn future
-        </span>
-      </h1>
-      <p className="mt-5 text-lg text-violet-200/80 max-w-md">
-        Paste a LinkedIn profile. Get an absurd, oddly accurate prediction of where
-        it's all heading.
-      </p>
+    <div className="min-h-screen bg-bg relative overflow-hidden">
+      {/* ambient glow */}
+      <div className="pointer-events-none absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[#2a3a6b] opacity-30 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 w-[36rem] h-[36rem] rounded-full bg-[#5b2a6b] opacity-25 blur-3xl" />
 
-      <form onSubmit={onSubmit} className="mt-10 w-full max-w-md flex flex-col gap-3">
-        <input
-          type="url"
-          required
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://linkedin.com/in/your-name"
-          className="w-full rounded-2xl bg-white/10 ring-1 ring-white/15 focus:ring-violet-400 outline-none px-5 py-4 text-lg placeholder:text-violet-300/40"
-        />
-        <button
-          type="submit"
-          className="w-full rounded-2xl bg-violet-600 hover:bg-violet-500 active:scale-[0.99] transition py-4 text-lg font-bold shadow-lg shadow-violet-900/40"
-        >
-          Predict my future →
-        </button>
-      </form>
+      <nav className="relative max-w-6xl mx-auto px-6 h-16 flex items-center gap-2 font-display font-bold">
+        <span className="bg-[#0a66c2] text-white rounded w-7 h-7 grid place-items-center text-base font-extrabold lowercase">in</span>
+        <span className="text-ink">Future</span>
+      </nav>
 
-      {phase === "error" && (
-        <p className="mt-6 max-w-md text-pink-300/90">
-          {errorMsg}
-        </p>
-      )}
+      <main className="relative max-w-6xl mx-auto px-6 pt-10 pb-24 grid lg:grid-cols-2 gap-14 items-center">
+        {/* Left — the pitch */}
+        <div>
+          <span className="inline-block text-[12px] font-bold tracking-widest text-[#39e0ff] bg-[#39e0ff]/10 rounded-full px-3 py-1">
+            🔮 CAREER ORACLE
+          </span>
+          <h1 className="font-display text-5xl sm:text-6xl font-extrabold leading-[1.02] mt-5 text-ink">
+            See your
+            <br />
+            <span className="bg-gradient-to-r from-[#7c6bff] via-[#5b8cff] to-[#39e0ff] bg-clip-text text-transparent">
+              LinkedIn future
+            </span>
+          </h1>
+          <p className="text-lg text-ink2 mt-5 max-w-md">
+            Paste a LinkedIn profile. We'll scrape it, consult the crystal ball, and reveal
+            the absurd job you're destined for. <span className="text-ink">Your next role is</span> <b className="text-[#39e0ff]">??</b>
+          </p>
 
-      <p className="mt-10 text-xs text-violet-300/40">
-        For fun only. Predictions are 100% made up. 🙏
-      </p>
+          <form onSubmit={onSubmit} className="mt-8 max-w-md">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="url"
+                required
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="linkedin.com/in/your-name"
+                className="flex-1 rounded-full bg-surface border border-line focus:border-liblue outline-none px-5 py-3.5 text-ink placeholder:text-ink3"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-[#0a66c2] hover:bg-[#1877d1] active:scale-[0.98] transition px-6 py-3.5 font-bold text-white whitespace-nowrap"
+              >
+                Predict my future →
+              </button>
+            </div>
+            {phase === "error" && <p className="mt-3 text-sm text-[#ff6ad5]">{errorMsg}</p>}
+          </form>
+          <p className="text-xs text-ink3 mt-5">For fun only. Predictions are 100% made up. 🙏</p>
+        </div>
+
+        {/* Right — the reference image, framed and teased */}
+        <div className="relative">
+          <div className="hover3d rounded-2xl border border-line bg-surface shadow-2xl shadow-black/50 overflow-hidden">
+            <div className="h-8 bg-surface2 flex items-center gap-1.5 px-4 border-b border-line">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+              <span className="ml-3 text-[11px] text-ink3">linkedin.com/in/you</span>
+            </div>
+            <img src="/linkedin-experience.png" alt="LinkedIn experience preview" className="w-full block" />
+          </div>
+          {/* the "?? next role" teaser sticker */}
+          <div className="mystery-glow absolute -top-5 -right-3 sm:right-6 rotate-3 rounded-xl bg-[#171b2b] px-4 py-3 shadow-xl">
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-lg grid place-items-center text-xl font-black text-white bg-gradient-to-br from-[#7c6bff] to-[#39e0ff] q-float">
+                ??
+              </span>
+              <div className="leading-tight">
+                <p className="font-bold text-ink text-sm">Your next role</p>
+                <p className="text-[12px] text-[#39e0ff]">✦ unlocking…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   );
 }

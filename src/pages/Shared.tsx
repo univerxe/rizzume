@@ -33,19 +33,19 @@ export default function Shared() {
 
   if (state === "loading")
     return (
-      <div className="bg-aurora min-h-screen grid place-items-center">
+      <div className="bg-bg min-h-screen grid place-items-center">
         <div className="animate-shake text-7xl">🔮</div>
       </div>
     );
 
   if (state === "missing" || !result)
     return (
-      <div className="bg-aurora min-h-screen flex flex-col items-center justify-center text-center px-6 gap-5">
+      <div className="bg-bg min-h-screen flex flex-col items-center justify-center text-center px-6 gap-5">
         <div className="text-6xl">🫥</div>
-        <h1 className="text-3xl font-bold">This future hasn't been written yet.</h1>
+        <h1 className="font-display text-3xl font-bold text-ink">This future hasn't been written yet.</h1>
         <button
           onClick={() => navigate("/")}
-          className="rounded-2xl bg-violet-600 hover:bg-violet-500 px-6 py-3 font-semibold"
+          className="rounded-full bg-[#0a66c2] hover:bg-[#1877d1] text-white px-6 py-3 font-semibold"
         >
           Predict a future →
         </button>

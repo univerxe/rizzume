@@ -8,9 +8,9 @@ const STATUS_LINES = [
   "Decoding 'I'm humbled to announce'...",
   "Measuring buzzword density...",
   "Asking your 500+ connections...",
-  "Running it by the thought-leadership committee...",
-  "Reticulating your career splines...",
-  "Cross-referencing with LinkedIn Lunatics...",
+  "Reticulating career splines...",
+  "Cross-referencing LinkedIn Lunatics...",
+  "Unlocking your next role... ??",
 ];
 
 const EMOJIS = ["🔮", "💼", "📈", "🚀", "🙏", "✨", "🧠", "💡", "🤝", "🏆", "📊", "🔥"];
@@ -29,16 +29,17 @@ export default function Loading() {
   );
 
   useEffect(() => {
-    const t = setInterval(() => setLine((l) => (l + 1) % STATUS_LINES.length), 1800);
+    const t = setInterval(() => setLine((l) => (l + 1) % STATUS_LINES.length), 1700);
     return () => clearInterval(t);
   }, []);
 
   return (
-    <div className="bg-aurora min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden relative">
+    <div className="bg-bg min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden relative">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_40%,rgba(124,107,255,0.18),transparent_70%)]" />
       {emojis.map((e) => (
         <span
           key={e.id}
-          className="animate-float pointer-events-none fixed bottom-[-60px] select-none"
+          className="animate-floatup pointer-events-none fixed bottom-[-60px] select-none"
           style={{
             left: `${e.left}%`,
             animationDelay: `${e.delay}s`,
@@ -50,24 +51,16 @@ export default function Loading() {
         </span>
       ))}
 
-      <div className="animate-shake text-[5.5rem] sm:text-[7rem] drop-shadow-[0_0_40px_rgba(168,85,247,0.6)]">
+      <div className="animate-shake text-[6rem] sm:text-[7rem] drop-shadow-[0_0_50px_rgba(124,107,255,0.6)]">
         🔮
       </div>
-
-      <h2 className="mt-6 text-2xl sm:text-3xl font-bold text-center animate-glitch">
+      <h2 className="relative font-display mt-6 text-2xl sm:text-3xl font-bold text-center text-ink">
         Reading your aura...
       </h2>
-
-      <p
-        key={line}
-        className="mt-4 h-6 text-center text-violet-200/90 text-base sm:text-lg transition-opacity"
-      >
+      <p key={line} className="relative mt-4 h-6 text-center text-[#9fb6ff] text-base sm:text-lg">
         {STATUS_LINES[line]}
       </p>
-
-      <p className="mt-10 text-xs text-violet-300/50">
-        This can take 10–40 seconds. The future is slow.
-      </p>
+      <p className="relative mt-10 text-xs text-ink3">This can take 10–40 seconds. The future is slow.</p>
     </div>
   );
 }

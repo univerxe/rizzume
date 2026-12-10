@@ -1,24 +1,110 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
   color-scheme: dark;
+  /* LinkedIn-dark palette */
+  --bg: #15181c;
+  --surface: #1d2126;
+  --surface-2: #272d33;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: rgba(255, 255, 255, 0.92);
+  --text-2: rgba(255, 255, 255, 0.58);
+  --text-3: rgba(255, 255, 255, 0.4);
+  --li-blue: #4db5ff;
+  --li-blue-solid: #2f84d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: "Space Grotesk", system-ui, sans-serif;
-  background: #0b0718;
-  color: #f4f1ff;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.bg-aurora {
-  background:
-    radial-gradient(60% 50% at 20% 10%, rgba(124, 58, 237, 0.35), transparent 60%),
-    radial-gradient(55% 45% at 85% 20%, rgba(37, 99, 235, 0.30), transparent 60%),
-    radial-gradient(50% 50% at 50% 100%, rgba(236, 72, 153, 0.22), transparent 60%),
-    #0b0718;
+.font-display {
+  font-family: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* --- the one "magic" surface: the mystery prediction glow --- */
+.mystery-glow {
+  position: relative;
+}
+.mystery-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, #7c6bff, #39e0ff 45%, #ff6ad5 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.9;
+  animation: borderpulse 3s ease-in-out infinite;
+}
+@keyframes borderpulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* shimmer sweep across the revealed prediction title */
+.shimmer {
+  background: linear-gradient(100deg, var(--text) 30%, #39e0ff 50%, var(--text) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sweep 2.4s ease-in-out 0.6s both;
+}
+@keyframes sweep {
+  from { background-position: 180% 0; }
+  to { background-position: -40% 0; }
+}
+
+/* ?? mystery tile */
+@keyframes qfloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+.q-float { animation: qfloat 2.6s ease-in-out infinite; }
+
+/* landing hero float for the reference frame */
+@keyframes hover3d {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-10px) rotate(-1.5deg); }
+}
+.hover3d { animation: hover3d 6s ease-in-out infinite; }
+
+/* chaotic loading bits */
+@keyframes shake {
+  0%, 100% { transform: translate(0,0) rotate(0); }
+  25% { transform: translate(-3px,2px) rotate(-5deg); }
+  50% { transform: translate(3px,-2px) rotate(4deg); }
+  75% { transform: translate(-2px,-2px) rotate(-3deg); }
+}
+.animate-shake { animation: shake 0.45s ease-in-out infinite; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+.animate-floatup { animation: floatUp linear forwards; }
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
 }
